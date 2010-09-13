@@ -1,0 +1,33 @@
+Module: UserStamp
+Public Visibility
+
+Public Class Method Summary
+
+creator_assignment_method	
+updater_assignment_method	
+Public Class Method Details
+
+creator_assignment_method
+[Hide source]
+
+
+6
+7
+8
+# File 'lib/user_stamp.rb', line 6
+
+def self.creator_assignment_method
+  "#{UserStamp.creator_attribute}="
+end
+updater_assignment_method
+[Hide source]
+
+
+10
+11
+12
+# File 'lib/user_stamp.rb', line 10
+
+def self.updater_assignment_method
+  "#{UserStamp.updater_attribute}="
+end
