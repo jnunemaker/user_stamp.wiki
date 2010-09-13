@@ -1,0 +1,24 @@
+before_validation(record)
+
+# File 'lib/user_stamp.rb', line 30
+def before_validation(record)
+  return unless current_user
+
+  if record.respond_to?(UserStamp.creator_assignment_method) && record.new_record?
+    record.send(UserStamp.creator_assignment_method, current_user.id)
+  end
+
+  if record.respond_to?(UserStamp.updater_assignment_method)
+    record.send(UserStamp.updater_assignment_method, current_user.id)
+  end
+end
+
+
+current_user
+
+# File 'lib/user_stamp.rb', line 43
+def current_user
+  if controller.respond_to?(UserStamp.current_user_method)
+    controller.send UserStamp.current_user_method
+  end
+end
